@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CyrPro - Products | Manage Your Inventory</title>
+    <link rel="stylesheet" href="project.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <h1>📦 CyrPro</h1>
+                </div>
+            <nav class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="add-item.html">Add-item</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </nav>
+        </header>
+
+        <main>
+            <h2>Product Inventory</h2>
+            
+            <!-- Table with visible borders for data -->
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Product Name</th>
+                        <th>Category</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>001</td>
+                        <td>Dell latitude 7480</td>
+                        <td>Electronics</td>
+                        <td>15</td>
+                        <td>$999.99</td>
+                        <td><span class="status in-stock">In Stock</span></td>
+                    </tr>
+                    <tr>
+                        <td>002</td>
+                        <td>Wireless Mouse</td>
+                        <td>Accessories</td>
+                        <td>42</td>
+                        <td>$29.99</td>
+                        <td><span class="status in-stock">In Stock</span></td>
+                    </tr>
+                    <tr>
+                        <td>003</td>
+                        <td>Don Simon</td>
+                        <td>Beverage</td>
+                        <td>3</td>
+                        <td>$5.99</td>
+                        <td><span class="status low-stock">Low Stock</span></td>
+                    </tr>
+                    <tr>
+                        <td>004</td>
+                        <td>Toyota Land Cruiser</td>
+                        <td>Autpmobile</td>
+                        <td>0</td>
+                        <td>$39999.99</td>
+                        <td><span class="status out-of-stock">Out of Stock</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Hyperlinked Image Example -->
+            <div class="export-section">
+                <h3>Export Data</h3>
+                <p>Click the image below to export your inventory data:</p>
+                <a href="export.php" class="image-link">
+                    <img src="images/export-icon.png" alt="Export Data" 
+                         style="border: 2px solid #4CAF50; padding: 10px; border-radius: 8px;">
+                </a>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 InventoryPro. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+</html>

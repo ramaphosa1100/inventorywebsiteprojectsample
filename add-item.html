@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>InventoryPro - Add Item | Add New Product</title>
+    <link rel="stylesheet" href="project.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <h1>📦 CyrPro</h1>
+            </div>
+            <nav class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="add-item.html">Add-item</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </nav>
+        </header>
+
+        <main>
+            <h2>Add New Inventory Item</h2>
+            
+            <!-- Form with required elements -->
+            <form action="submit.php" method="POST" class="inventory-form">
+                <!-- Text Fields (at least 2) -->
+                <div class="form-group">
+                    <label for="productName">Product Name:</label>
+                    <input type="text" id="productName" name="productName" required 
+                           placeholder="Enter product name">
+                </div>
+
+               
+                <div class="form-group">
+                    <label for="description">Description:</label>
+                    <textarea id="description" name="description" 
+                              placeholder="Enter product description"></textarea>
+                </div>
+
+                <!-- Radio Buttons (at least 2) -->
+                <div class="form-group">
+                    <label>Product Type:</label><br>
+                    <input type="radio" id="typePhysical" name="productType" value="physical" checked>
+                    <label for="typePhysical">Physical Product</label><br>
+                    
+                    <input type="radio" id="typeDigital" name="productType" value="digital">
+                    <label for="typeDigital">Digital Product</label><br>
+                    
+                    <input type="radio" id="typeService" name="productType" value="service">
+                    <label for="typeService">Service</label>
+                </div>
+
+                <!-- Checkboxes (at least 2) -->
+                <div class="form-group">
+                    <label>Features:</label><br>
+                    <input type="checkbox" id="featureWarranty" name="features[]" value="warranty">
+                    <label for="featureWarranty">Includes Warranty</label><br>
+                    
+                    <input type="checkbox" id="featureShipping" name="features[]" value="shipping">
+                    <label for="featureShipping">Free Shipping</label><br>
+                    
+                    <input type="checkbox" id="featureBulk" name="features[]" value="bulk">
+                    <label for="featureBulk">Bulk Discount Available</label>
+                </div>
+
+                <!-- More text fields -->
+                <div class="form-group">
+                    <label for="price">Price ($):</label>
+                    <input type="number" id="price" name="price" step="0.01" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="quantity">Quantity:</label>
+                    <input type="number" id="quantity" name="quantity" min="0" required>
+                </div>
+
+                <!-- Image with Box Model and Positioning -->
+                <div class="image-upload">
+                    <h3>Product Image</h3>
+                    <div class="image-box">
+                        <img src="images/placeholder.png" alt="Upload product image" id="productImage">
+                        <div class="upload-overlay">
+                            <span>Click to upload</span>
+                        </div>
+                    </div>
+                    <input type="file" id="imageUpload" name="productImage" accept="image/*" 
+                           onchange="previewImage(event)">
+                </div>
+
+                <button type="submit" class="submit-btn">Add to Inventory</button>
+                <button type="reset" class="reset-btn">Clear Form</button>
+            </form>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 InventoryPro. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        function previewImage(event) {
+            const reader = new FileReader();
+            reader.onload = function(){
+                const output = document.getElementById('productImage');
+                output.src = reader.result;
+            };
+            reader.readAsDataURL(event.target.files[0]);
+        }
+    </script>
+</body>
+</html>
